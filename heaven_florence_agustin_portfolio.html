@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heaven Florence M. Agustin | Future Radiologic Technologist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #f5f0eb; color: #2a2a2a; overflow-x: hidden; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(160deg, #1a2744 0%, #2d4a7a 50%, #1a3355 100%); position: relative; overflow: hidden; padding: 3rem 2rem; }
+  .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); top: -100px; right: -150px; }
+  .hero::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); bottom: -80px; left: -100px; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #a8c8f0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 4.5rem); color: #ffffff; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero h1 span { color: #7ab8f5; }
+  .hero-sub { color: rgba(255,255,255,0.6); letter-spacing: 1px; margin-bottom: 2.5rem; text-transform: uppercase; font-size: 13px; }
+  .hero-quote { max-width: 520px; font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.7; font-style: italic; border-left: 2px solid #7ab8f5; padding-left: 1.2rem; text-align: left; margin: 0 auto 2.5rem; }
+  .scroll-hint { color: rgba(255,255,255,0.4); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  nav { position: sticky; top: 0; background: rgba(245,240,235,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(0,0,0,0.08); z-index: 100; display: flex; justify-content: center; padding: 0; overflow-x: auto; }
+  nav a { padding: 1rem 1.2rem; text-decoration: none; color: #666; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; transition: color 0.2s; white-space: nowrap; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a.active { color: #1a2744; border-bottom-color: #1a2744; }
+  main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 5rem 0; border-bottom: 1px solid rgba(0,0,0,0.07); opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  section.visible { opacity: 1; transform: translateY(0); }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #7ab8f5; font-weight: 500; margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); color: #1a2744; line-height: 1.2; margin-bottom: 2rem; }
+  .section-body { font-size: 1rem; line-height: 1.85; color: #444; max-width: 680px; }
+  .timeline { position: relative; margin-top: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, #1a2744, #7ab8f5, transparent); }
+  .timeline-item { display: flex; gap: 2rem; margin-bottom: 2rem; cursor: pointer; }
+  .timeline-dot { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: #1a2744; display: flex; align-items: center; justify-content: center; color: #7ab8f5; font-size: 14px; font-weight: 500; position: relative; z-index: 1; transition: transform 0.2s, background 0.2s; }
+  .timeline-item:hover .timeline-dot { transform: scale(1.1); background: #2d4a7a; }
+  .timeline-content { background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 1.2rem 1.5rem; flex: 1; transition: box-shadow 0.2s; }
+  .timeline-item:hover .timeline-content { box-shadow: 0 4px 20px rgba(26,39,68,0.08); }
+  .timeline-stage { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #7ab8f5; margin-bottom: 4px; }
+  .timeline-school { font-family: 'Playfair Display', serif; font-size: 1rem; color: #1a2744; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .skill-card { background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 1.2rem 1.5rem; transition: transform 0.2s, box-shadow 0.2s; cursor: default; }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,39,68,0.1); }
+  .skill-icon { width: 36px; height: 36px; background: #eef4fd; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 16px; }
+  .skill-name { font-size: 0.9rem; font-weight: 500; color: #1a2744; line-height: 1.4; }
+  .values-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .value-pill { text-align: center; padding: 1.5rem 1rem; background: #1a2744; color: #a8c8f0; border-radius: 12px; font-family: 'Playfair Display', serif; font-size: 1.05rem; transition: background 0.2s; }
+  .value-pill:hover { background: #2d4a7a; }
+  .value-label { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1px; color: rgba(168,200,240,0.6); text-transform: uppercase; margin-bottom: 4px; }
+  .vision-box { background: linear-gradient(135deg, #1a2744, #2d4a7a); border-radius: 16px; padding: 3rem; color: #fff; margin-top: 2rem; position: relative; overflow: hidden; }
+  .vision-box::after { content: '"'; position: absolute; top: -20px; right: 30px; font-family: 'Playfair Display', serif; font-size: 200px; color: rgba(255,255,255,0.05); line-height: 1; }
+  .vision-box p { font-size: 1.1rem; line-height: 1.8; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
+  .commitment-text { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 2rem); color: #1a2744; line-height: 1.6; border-left: 3px solid #7ab8f5; padding-left: 2rem; margin-top: 2rem; }
+  footer { text-align: center; padding: 3rem 1rem; color: #999; font-size: 13px; letter-spacing: 1px; }
+  @media (max-width: 600px) { .vision-box { padding: 2rem 1.5rem; } nav a { padding: 0.8rem 0.8rem; font-size: 10px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Portfolio · Radiologic Technology</div>
+  <h1>Heaven Florence M. Agustin<br><span>Future Radiologic Technologist</span></h1>
+  <p class="hero-sub">General Santos Doctors' Medical School Foundation Inc.</p>
+  <p class="hero-quote">"Driven by passion for healthcare and a desire to help others — committed to becoming a competent and compassionate professional in medical imaging."</p>
+  <div class="scroll-hint">↓ Scroll to explore</div>
+</div>
+
+<nav id="navbar">
+  <a href="#about" class="nav-link">About</a>
+  <a href="#dream" class="nav-link">Dream</a>
+  <a href="#journey" class="nav-link">Journey</a>
+  <a href="#skills" class="nav-link">Skills</a>
+  <a href="#values" class="nav-link">Values</a>
+  <a href="#growth" class="nav-link">Growth</a>
+  <a href="#vision" class="nav-link">Vision</a>
+</nav>
+
+<main>
+  <section id="about">
+    <div class="section-label">I. Introduction</div>
+    <h2 class="section-title">Who I Am</h2>
+    <p class="section-body">I am an aspiring Radiologic Technologist driven by a strong passion for healthcare and a genuine desire to help others. I am committed to learning the skills and knowledge needed to become a competent and compassionate professional in the field of medical imaging — someone who makes a difference in every patient's experience.</p>
+  </section>
+
+  <section id="dream">
+    <div class="section-label">II. My Dream</div>
+    <h2 class="section-title">A Vision for Healthcare</h2>
+    <p class="section-body">My dream is to become a licensed Radiologic Technologist who plays an important role in diagnosing and helping patients. I chose this path because I am fascinated by medical imaging and how it allows doctors to see what is happening inside the human body. I aspire to work in a hospital where I can provide accurate imaging services while ensuring patient comfort and safety at every step.</p>
+  </section>
+
+  <section id="journey">
+    <div class="section-label">III. My Journey</div>
+    <h2 class="section-title">Educational Background</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">E</div>
+        <div class="timeline-content">
+          <div class="timeline-stage">Elementary</div>
+          <div class="timeline-school">Lord of Peace Learning Center</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">J</div>
+        <div class="timeline-content">
+          <div class="timeline-stage">Junior High School</div>
+          <div class="timeline-school">Notre Dame of Cotabato</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">S</div>
+        <div class="timeline-content">
+          <div class="timeline-stage">Senior High School</div>
+          <div class="timeline-school">Notre Dame of St. Therese of the Child Jesus</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">★</div>
+        <div class="timeline-content">
+          <div class="timeline-stage">Current · College</div>
+          <div class="timeline-school">General Santos Doctors' Medical School Foundation Inc.</div>
+        </div>
+      </div>
+    </div>
+    <p class="section-body" style="margin-top: 2rem;">As a student, I have experienced both challenges and growth. There were times when lessons were difficult, but these moments helped me become more determined and resilient. My studies in Radiologic Technology have taught me the importance of discipline, responsibility, and attention to detail — especially in handling patients and medical equipment.</p>
+  </section>
+
+  <section id="skills">
+    <div class="section-label">V. Skills</div>
+    <h2 class="section-title">What I Am Developing</h2>
+    <p class="section-body">Throughout my academic journey, I am continuously building both technical and personal competencies essential to the profession.</p>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">Patient care & communication</div></div>
+      <div class="skill-card"><div class="skill-icon">🔍</div><div class="skill-name">Attention to detail in imaging procedures</div></div>
+      <div class="skill-card"><div class="skill-icon">🩻</div><div class="skill-name">Radiographic positioning knowledge</div></div>
+      <div class="skill-card"><div class="skill-icon">👥</div><div class="skill-name">Teamwork & collaboration</div></div>
+      <div class="skill-card"><div class="skill-icon">⏱️</div><div class="skill-name">Time management & responsibility</div></div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="section-label">VI. Values</div>
+    <h2 class="section-title">My Values in Healthcare</h2>
+    <p class="section-body">I believe that a good healthcare professional must carry these principles into every patient interaction — especially when patients feel anxious or unwell.</p>
+    <div class="values-row">
+      <div class="value-pill"><div class="value-label">Core value</div>Compassion</div>
+      <div class="value-pill"><div class="value-label">Core value</div>Respect</div>
+      <div class="value-pill"><div class="value-label">Core value</div>Integrity</div>
+      <div class="value-pill"><div class="value-label">Core value</div>Kindness</div>
+    </div>
+    <p class="section-body" style="margin-top: 2rem;">Patients should always be treated with kindness and understanding. I aim to provide not only accurate imaging but also genuine comfort and care to every person I serve.</p>
+  </section>
+
+  <section id="growth">
+    <div class="section-label">VII. Challenges & Growth</div>
+    <h2 class="section-title">Shaped by Every Difficulty</h2>
+    <p class="section-body">My journey has not always been easy, but every challenge has helped me grow stronger. I have learned how to adapt, stay focused, and overcome difficulties. These experiences continue to shape me into a more confident and capable future healthcare professional — one who understands that resilience is as important as knowledge in the medical field.</p>
+  </section>
+
+  <section id="vision">
+    <div class="section-label">VIII–IX. Vision & Commitment</div>
+    <h2 class="section-title">Where I See Myself</h2>
+    <div class="vision-box">
+      <p>In the future, I see myself as a licensed Radiologic Technologist working in a hospital or diagnostic center — contributing to accurate diagnosis and patient care through high-quality imaging, and continuously improving my skills to stay at the forefront of the medical field.</p>
+    </div>
+    <div class="commitment-text">"My journey as a medical student is just the beginning. With dedication, perseverance, and faith, I am committed to becoming a Radiologic Technologist who makes a meaningful difference in the lives of others."</div>
+  </section>
+</main>
+
+<footer>
+  Heaven Florence M. Agustin &nbsp;·&nbsp; Aspiring Radiologic Technologist &nbsp;·&nbsp; General Santos City, Philippines
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const id = entry.target.id;
+        navLinks.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
+      }
+    });
+  }, { threshold: 0.15 });
+  sections.forEach(s => observer.observe(s));
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
